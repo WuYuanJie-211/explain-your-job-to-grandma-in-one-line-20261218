@@ -7,9 +7,9 @@
 Entry for the make.fun bounty "Explain Your Job to Grandma in One Line".
 
 `main.ts` writes the one-line job explanation to `/output/entry.txt`.
-The job is UX design, explained to Grandma through a kitchen mishap
-she can picture: the buttons on websites are arranged so she does not
-accidentally order twelve blenders when she only wanted one. The entry
-is a single sentence of 116 characters and 19 words, within the
-1..200 character and at-most-25-word gate, and `main.ts` asserts both
-limits (plus the single-sentence shape) before writing.
+The job is cybersecurity analysis, explained to Grandma through a
+doorknob she can picture: the bank website's digital doorknobs are
+jiggled to make sure burglars cannot get in. The entry is a single
+sentence of 123 characters and 20 words, within the 1..200 character
+and at-most-25-word gate, and `main.ts` asserts both limits (plus the
+single-sentence shape) before writing.

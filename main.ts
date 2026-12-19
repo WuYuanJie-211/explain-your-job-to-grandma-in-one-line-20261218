@@ -7,13 +7,11 @@ import {
 } from "node:fs";
 import { dirname } from "node:path";
 
-// Explain your job to Grandma in one line: a UX designer's job, told
-// through a kitchen mishap Grandma can picture. Speaking straight to
-// her ("you", "Grandma") turns a job description into a small promise:
-// the buttons are arranged so one blender stays one blender.
+// Explain your job to Grandma in one line: a cybersecurity analyst's
+// job, told through a doorknob Grandma can picture. Naming the job
+// first, then the jiggle test, keeps the bank's locks concrete.
 const entry =
-  "I arrange the buttons on websites so you don't accidentally " +
-  "order twelve blenders when you only wanted one, Grandma.";
+  "I'm a cybersecurity analyst, Grandma—I jiggle the digital doorknobs on a bank's website to make sure burglars can't get in.";
 
 if (entry.length < 1 || entry.length > 200) {
   throw new Error(`entry length ${entry.length} outside 1..200`);
@@ -32,6 +30,16 @@ if (entry.includes("\n") || entry.includes("\r")) {
 }
 if (entry !== entry.trim()) {
   throw new Error("entry must not have leading or trailing whitespace");
+}
+if (!entry.includes("Grandma")) {
+  throw new Error("entry must address Grandma by name");
+}
+const dashes = entry.match(/—/g) ?? [];
+if (dashes.length !== 1) {
+  throw new Error("entry must contain exactly one em dash");
+}
+if (entry.includes("  ")) {
+  throw new Error("entry must not contain double spaces");
 }
 
 const out = process.env.ENTRY_OUT || "/output/entry.txt";
